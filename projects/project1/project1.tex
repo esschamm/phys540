@@ -1,0 +1,364 @@
+% !TEX TS-program = XeLaTeX
+\documentclass[10pt]{article}
+%\usepackage{amsmath,amsfonts,amssymb,graphicx}
+%\usepackage[letterpaper ,left=2cm,top=2.25cm,bottom=2.25cm,right=2.5cm,nohead,nofoot]{geometry}
+
+% AMS Math needs to be loaded before font packages: 
+\usepackage{amsmath} 
+\usepackage{cancel}
+\usepackage{comment}
+\usepackage{mdframed}
+
+\usepackage{fontspec} 
+\defaultfontfeatures{Ligatures=TeX} 
+ 
+% Select the text fonts that come with STIX Two. The way it is done 
+% below is by selecting the font files by name. The files are 
+% STIXTwoText-Regular.otf 
+% STIXTwoText-Italic.otf 
+% STIXTwoText-Bold.otf 
+% STIXTwoText-BoldItalic.otf 
+% 
+% you may need to replace STIXTwo by STIX2 below,, depending on your local 
+% installation. I recommend searching for the font file names 
+% in your TeX installation 
+% 
+% see also https://tug.org/TUGboat/tb39-2/tb122robertson-fontspec.pdf 
+% and 
+% https://tex.stackexchange.com/questions/503826/fontspec-help-combining-fonts/503836#503836 
+% 
+\setmainfont{STIXTwoText}[ 
+Extension = {.otf}, 
+UprightFont = {*-Regular}, 
+ItalicFont = {*-Italic}, 
+BoldFont = {*-Bold}, 
+BoldItalicFont = {*-BoldItalic} 
+] 
+ 
+% TeX Gyre Heros for sans. You can either select the fonts by using 
+% \setsansfont{TeX Gyre Heros}[<options>] , as above, specify the 
+% file names, as done below. The files are 
+% texgyreheros-regular.otf 
+% texgyreheros-bold.otf 
+% texgyreheros-italic.otf 
+% texgyreheros-bolditalic.otf 
+% 
+\setsansfont{texgyreheros}[ 
+Extension = {.otf}, 
+UprightFont = {*-regular}, 
+ItalicFont = {*-italic}, 
+BoldFont = {*-bold}, 
+BoldItalicFont = {*-bolditalic}] 
+
+%\setmonofont{Inconsolata}
+%\setmonofont[Scale=MatchLowercase]{Inconsolata}
+%\setmonofont[Scale=MatchUppercase]{Inconsolata}
+%\setmonofont[Scale=1.05]{Droid Sans Mono}
+ 
+% Load STIX Two support package for Math 
+% 
+\AtBeginDocument{ 
+  \usepackage[notextcomp,lcgreekalpha]{stix2} 
+  \renewcommand{\Re}{\operatorname{Re}} 
+  \renewcommand{\Im}{\operatorname{Im}} 
+  \newcommand{\Arg}{\operatorname{Arg}} 
+  %\renewcommand{\vec}[1]{{\bm{{#1}}}}
+  \renewcommand{\vec}[1]{\mathbf{#1}}
+  \DeclareMathOperator{\sinc}{sinc}
+  \newcommand{\unitvec}[1]{{\hat{#1}}}
+%\DeclareMathOperator{\tr}{tr}
+%\DeclareMathOperator{\curl}{curl}
+%\DeclareMathOperator{\sgn}{sgn}
+%\DeclareMathOperator{\real}{Re}
+%\DeclareMathOperator{\imag}{Im}
+} 
+ 
+% Bold math definitions: 
+\usepackage{bm} 
+ 
+% graphics import support: 
+\usepackage{graphicx} 
+ 
+% use 'cite' or 'overcite' to handle citations in a smart way: 
+\usepackage{overcite} 
+ 
+% use setspace commands such as 
+% \onehalfspacing or \doublespacing or 
+% \singlespacing in the text to control spacing: 
+\usepackage{setspace} 
+ 
+% Chemical formulas (e.g. \ch{H2O}): 
+\usepackage{chemformula} 
+ 
+% support for color: 
+\usepackage{color}
+ 
+% Page layout: 
+\usepackage[letterpaper,ignoreall,top=2.65cm,bottom=2.7cm,% 
+left=2.65cm,right=2.65cm,foot=1cm,head=1.5cm]{geometry} 
+ 
+% Smaller section headings. There is also the option 'compact': 
+\usepackage[small]{titlesec} 
+
+%\usepackage{bm}
+%\usepackage{bbold}
+%\renewcommand{\vec}[1]{{\bm{{#1}}}}
+%\renewcommand{\vec}[1]{\mathbf{#1}}
+%\renewcommand{\vec}[1]{\boldsymbol{#1}}
+%\renewcommand{\vec}[1]{\text{\boldmath$#1$\unboldmath}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\real}{Re}
+\DeclareMathOperator{\imag}{Im}
+%\DeclareMathOperator{\Arg}{Arg}
+
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\overlap}[2]{\langle#1\vert#2\rangle}
+
+\newcommand{\mathematicafunc}[1]{\href{https://reference.wolfram.com/language/ref/#1.html}{\lstinline!#1!}}
+
+\newcommand{\mathematicafuncname}[2]{\href{https://reference.wolfram.com/language/ref/#2.html}{\lstinline!#1!}}
+
+\newcommand{\mathematicahowto}[1]{\href{https://reference.wolfram.com/language/howto/#1.html}{\lstinline!#1!}}
+
+\definecolor{mediumelectricblue}{rgb}{0.01, 0.31, 0.59}
+\definecolor{lincolngreen}{rgb}{0.11, 0.35, 0.02}
+\usepackage{listings}
+\lstdefinelanguage{Mathematica10}
+{morekeywords={And,Apply,Appearance,Append,Arg,Assuming,Automatic,Ceiling,CharacteristicPolynomial,Complex,ComplexListPlot,Complexes,ContinuedFraction,Contours,ContourPlot,ContourStyle,Cos,Dashed,DeleteDuplicates,Det,Directive,Do,Drop,DSolve,Eigensystem,Element,Equal,EqualTo,Evaluate,Exp,Expand,Fibonacci,First,Flatten,For,FourierCoefficient,Frame,FromContinuedFraction,FullSimplify,Function,HoldForm,IdentityMatrix,Infinity,Integers,Inverse,Join,KroneckerDelta,Large,Last,Limit,ListPlot,ListLinePlot,MatrixPower,Manipulate,Map,MapThread,MatrixForm,Mean,Mod,N,NonNegativeReals,Norm,Outer,Part,Partition,PauliMatrix,Pi,Plot,PlotLegends,PlotMarkers,PlotRange,PlotStyle,PointSize,Print,PseudoInverse,RandomReal,Range,Rationals,Reals,Red,Refine,ReleaseHold,Roots,RotateLeft,RotateRight,Row,Series,Signature,Simplify,Show,Sin,Span,Sqrt,StandardDeviation,Subscript,Sum,Symbol,Table,TableForm,Take,Thick,Thread,ToString,Total,Tr,TraditionalForm,Transpose,Union,While,White},
+sensitive=true,
+%morecomment=[l]{\#},
+morecomment=[s]{(*}{*)},
+morestring=[b]",
+}
+\lstset{frame=tb,
+  language=Mathematica10,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{mediumelectricblue},
+  commentstyle=\color{gray},
+  stringstyle=\color{lincolngreen},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+  upquote=true
+}
+
+\lstdefinelanguage{Julia}
+{morekeywords={function,let,for,if,elseif,else,end},
+sensitive=false,
+morecomment=[l]{\#},
+morecomment=[s]{\#=}{=\#},
+morestring=[b]",
+}
+
+%\definecolor{LinkColor}{rgb}{0.256,0.439,0.588}
+\definecolor{LinkColor}{rgb}{0.01, 0.31, 0.59}
+\usepackage{hyperref}
+
+\hypersetup{
+   pdfauthor={},
+   pdftitle={},
+   pdfsubject={},
+   pdfkeywords={,} {,} {},
+   colorlinks=true,
+   linkbordercolor = {white},
+   citecolor=LinkColor,
+   linkcolor={black},
+   urlcolor=LinkColor
+   }
+   
+\usepackage{ifthen}
+\newboolean{INSTRUCTORCOPY}
+\setboolean{INSTRUCTORCOPY}{false}
+\ifthenelse {\boolean{INSTRUCTORCOPY}}
+{% Instructor copy
+\includecomment{solution}
+%\newcommand{\answer}[2]{{\color{magenta}#1}}
+\newcommand{\pick}[1]{{\color{magenta}\uppercase{\bf{#1}}}}
+\newcommand{\upick}[1]{{\underline{~#1~}}}
+\newcommand{\blank}[1]{#1}
+\newcommand{\circling}[1]{\fbox{#1}}
+\newcommand{\strikeout}[1]{\sout{#1}}
+\newcommand{\writein}[1]{{\color{magenta} #1}}
+\newcommand{\studonly}[1]{}
+}{% Student copy
+\excludecomment{solution}
+%\newcommand{\answer}[2]{#2}
+\newcommand{\pick}[1]{#1}
+\newcommand{\upick}[1]{\underline{\hspace{0.5cm}}}
+\newcommand{\blank}[1]{{\color{white}#1}}
+\newcommand{\circling}[1]{#1}
+\newcommand{\strikeout}[1]{#1}
+\newcommand{\writein}[1]{}
+\newcommand{\studonly}[1]{#1}
+}
+
+\newcommand{\esc}{\,{\color{lincolngreen}\setlength\fboxsep{0.175em}\fbox{\raisebox{0.05em}{\scriptsize\textsf{esc}}}}\,}
+\newcommand{\spacebar}{\,{\color{lincolngreen}\setlength\fboxsep{0.175em}\fbox{\raisebox{0.05em}{\scriptsize\textsf{space}}}}\,}
+\newcommand{\keypress}[1]{\,{\color{lincolngreen}\setlength\fboxsep{0.175em}\fbox{\raisebox{0.05em}{\scriptsize\textsf{#1}}}}\,}
+
+\renewcommand{\vec}[1]{{\bm{{#1}}}}
+
+\begin{document}
+
+\begin{center}
+{\large\bf Phys 540: Project 1}\\
+\end{center}
+
+\begin{mdframed}
+[backgroundcolor=black!5,rightline=false,leftline=false,topline=false,bottomline=false]
+I invite you to attempt Project~1 and to submit all your work for 
+Questions~1--4. You have two submission options. 
+You can invite me to a personal
+Bitbucket repository that you have set up to house your
+work. Or you can send your project to 
+\url{kbeach@olemiss.edu} as an email attachment; this should
+take the form of a single zipped (or tarballed) directory,
+named \lstinline!Phys540-P1-webid.zip! (or
+\lstinline!Phys540-P1-webid.tgz!).
+Please use 
+\lstinline!Phys540-Spring2026-webid Project 1 Submission!
+as the subject line.
+Be sure to replace \lstinline!webid! with your own
+personal UM WebID; mine, for instance, is \lstinline!kbeach!.
+%You are welcome to annotate your Notebook in whatever way you think would
+%be helpful to me; I suggest including a \textsf{Format > Style > Section} marker to 
+%indicate the start of each question and using the \textsf{Format > Style > Text} mode
+%to add other descriptive comments.
+\end{mdframed}
+
+For a gas of particles of mass $m$ in thermal equilibrium at temperature $T = 1/k_B\beta$,
+the distribution of particle speeds $v = \lvert \mathbf{v} \rvert$ is given by the famous Maxwell-Boltzmann distribution,
+\[ p(v) = \biggl(\frac{m \beta}{2\pi}\biggr)^{3/2}\!(4 \pi v^2) \,
+e^{-\beta m v^2/2}. \]
+The function $p(v)$ is a probability distribution---meaning that
+$p(v)dv$ is the probability of a given particle having a speed
+in the infinitessimal interval $[v,v+dv]$---and the
+corresponding {\it cumulative} probability distribution is
+\[ P(v) = \int_0^v\!dv'\,p(v') 
+= \sqrt{m \beta} \Biggl(-\sqrt{\frac{2}{\pi}}\,v\,e^{-(\beta m/2) v^2} + 
+  \frac{1}{\sqrt{\beta m}} \text{Erf}\,\biggl[\sqrt{\beta m/2}\,v\biggr] \Biggr).
+\]
+Try getting the latter from Mathematica:
+\begin{lstlisting}[language=Mathematica]
+p[v_] = ((m \[Beta])/(2 \[Pi]))^(3/2) (4 \[Pi] v^2) Exp[-\[Beta] m v^2/2]
+P[v_] = Integrate[p[vv], {vv, 0, v}]
+\end{lstlisting}
+% set key center right
+% plot[0:5] (4/sqrt(pi))*x**2*exp(-x**2) title "(4/√𝜋) 𝑥² exp(−𝑥²)", -2/sqrt(pi) * x * exp(-x**2) + erf(x) title "-(2/𝜋) 𝑥 exp(−𝑥²) + Erf(𝑥)"
+\begin{center}
+\includegraphics[width=10cm]{p-P-mathematica.png}
+\end{center}
+If we strip away all the dimensionful constants (setting $\beta m = 2$, for instance), 
+we lay bare the functional form:
+\begin{lstlisting}[language=bash]
+$ gnuplot
+> plot[0:5] (4/sqrt(pi)) * x**2 * exp(-x**2), -2/sqrt(pi) * x * exp(-x**2) + erf(x) 
+\end{lstlisting}
+% set key center right
+% plot[0:5] (4/sqrt(pi))*x**2*exp(-x**2) title "(4/√𝜋) 𝑥² exp(−𝑥²)", -2/sqrt(pi) * x * exp(-x**2) + erf(x) title "-(2/𝜋) 𝑥 exp(−𝑥²) + Erf(𝑥)"
+\begin{center}
+\includegraphics[width=10cm]{maxwell-boltzmann.pdf}
+\end{center}
+
+Note that $p$ is everywhere non-negative, and hence $P$ is monotonic non-decreasing; 
+i.e., $p(v) \ge 0$ implies $P(v_1) \le P(v_2)
+~\text{for all}~ v_1 < v_2$. Moreover, since $p$ is as a probability
+distribution, it is normalized such that $\int_0^{\infty} \! dv\,p(v) = 1$.
+This tells us that, as the speed ramps up from $v = 0$, 
+$P$ grows from $P(0) = 0$ and saturates at $\lim_{v\to\infty} P(v) = 1$.
+
+The correct way to randomly select a speed $v$ from the distribution
+is to generate a pseudorandom variable $r \in [0,1)$, drawn uniformly
+from the (left-closed, right-open) unit interval, and to match it ($0 \le r < 1$) against the 
+same value of the cumulative probability distribution ($0 \le P(v) < 1$). 
+Specifically, we generate a random $r$ and compute the corresponding 
+speed $v_r = P^{-1}(r)$. But since, we don't know the inverse function
+in this case---and it is very unlikely to have a neat, closed-form expression---we 
+instead treat this as the problem of numerically identifying the (unique) 
+value $v_r$ such that $P(v_r) - r = 0$. That is to say, we use a root finding
+algorithm.
+
+\begin{enumerate}
+\item The program \lstinline{mb.cpp} computes the functions
+$p(v)$ and $P(v)$, in units where $m = k_B = 1$,
+over a tight mesh of $v$ values running from 0 to 10.
+These are output in three-column [$v$, $p(v)$, $P(v)$] format to a file 
+\lstinline{prob-distr.dat} for each of temperatures $T = 1, 2, 3, 4, 5$.
+The program is also meant to generate 1000 speed samples, drawn independently from 
+the distribution $p(v)$, for each of the five temperatures; these
+should be dumped to \lstinline{speed.dat}. Your task here is to complete the 
+empty function body of \lstinline{double newton_method(double, double, double)}, 
+so that the program functions as intended. If your implementation of Newton's algorithm
+is correct, you should be able to reproduce (with slightly different numbers, because
+of the randomness) the following terminal session:
+{\small\begin{lstlisting}
+$ cd project1/src-3d
+$ make
+g++ -o mb mb.cpp -O -std=c++20
+$ ./mb
+working on T = 1
+working on T = 2
+working on T = 3
+working on T = 4
+working on T = 5
+$ ./speed-sort.bash
+$ gnuplot speed.gp
+Fitting the T = 1 data set
+The best-fit parameter value:
+ beta =  0.95715164213015 ± 0.000835298609062556
+
+Fitting the T = 2 data set
+The best-fit parameter value:
+ beta =  0.48861480773466 ± 0.000402200896201479
+
+Fitting the T = 3 data set
+The best-fit parameter value:
+ beta =  0.341789445311948 ± 0.000213286152445559
+
+Fitting the T = 4 data set
+The best-fit parameter value:
+ beta =  0.247992859381509 ± 0.00013606506364919
+
+Fitting the T = 5 data set
+The best-fit parameter value:
+ beta =  0.189675946323219 ± 0.000125834272739154
+\end{lstlisting}}
+
+\item Explain in detail what the scripts
+\lstinline{speed-sort.bash} and
+\lstinline{speed.gp} are doing.
+Speculate as to why we're not achieving fitted values
+that are exactly
+$\beta = 1, 1/2, 1/3, 1/4, 1/5$.
+
+\item Translate the \lstinline{mb.cpp} program into either python
+or julia. In the case of python, you'll want to \lstinline{import random}
+in the preamble and call \lstinline{r = random.random()} to assign
+a random number. In julia, the correct statement is
+\lstinline{r = rand()}. Verify that your program produces properly formatted
+data files (\lstinline{*.dat}) that feed correctly into your modified versions
+of \lstinline{prob-distr.gp}, \lstinline{speed-sort.bash}, and
+\lstinline{speed.gp}.
+
+\item Create a \lstinline{src-2d} directory. Within that directory, redo the entire 
+calculation for a {\it two-dimensional} gas of 
+particles at temperatures $T = 1/2, 2, 4, 8$. Use 4000 speed samples (quadruple
+what you used before). To obtain the correct Maxwell-Boltzmann distribution,
+simply replace the volumetric factor $(d/dv)(4/3)\pi v^3 = 4\pi v^2$
+with an areal factor $(d/dv)\pi v^2 = 2\pi v$ and recompute the overall
+normalization to ensure that $P(\infty) = 1$. Show that the equation
+$P(v) = r$ can be solved explicitly as $v = P^{-1}(r)$ rather than
+applying numerical root-finding to $P(v) - r = 0$. Generate the corresponding
+plots, and report the four temperature estimates extracted from fitting.
+
+\end{enumerate}
+
+\end{document}
